@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button } from './ui/button';
 
-const EmojiReactions = ({ onReact, currentReactions = {} }) => {
+const EmojiReactions = ({ onReact, currentReactions = {}, userReaction = null }) => {
   const [showReactions, setShowReactions] = useState(false);
   const [floatingEmojis, setFloatingEmojis] = useState([]);
 
@@ -17,7 +17,15 @@ const EmojiReactions = ({ onReact, currentReactions = {} }) => {
   ];
 
   const handleReaction = (reaction) => {
-    onReact(reaction);
+    // Если пользователь уже выбрал эту реакцию, отменяем её
+    if (userReaction === reaction.name) {
+      onReact(null); // Отменяем реакцию
+      setShowReactions(false);
+      return;
+    }
+
+    // Если пользователь уже выбрал другую реакцию, заменяем её
+    onReact(reaction.name);
     setShowReactions(false);
     
     // Add floating emoji animation
@@ -39,7 +47,12 @@ const EmojiReactions = ({ onReact, currentReactions = {} }) => {
     return Object.values(currentReactions).reduce((sum, count) => sum + count, 0);
   };
 
-  const getTopReaction = () => {
+  const getCurrentReaction = () => {
+    if (userReaction) {
+      return reactions.find(r => r.name === userReaction);
+    }
+    
+    // Если пользователь не выбрал реакцию, показываем самую популярную
     const entries = Object.entries(currentReactions);
     if (entries.length === 0) return reactions[0];
     
@@ -77,11 +90,20 @@ const EmojiReactions = ({ onReact, currentReactions = {} }) => {
                 variant="ghost"
                 size="sm"
                 onClick={() => handleReaction(reaction)}
-                className="w-12 h-12 rounded-full hover:scale-110 transition-all duration-200 text-xl"
+                className={`w-12 h-12 rounded-full hover:scale-110 transition-all duration-200 text-xl ${
+                  userReaction === reaction.name 
+                    ? 'bg-white/20 scale-110 ring-2 ring-white/50' 
+                    : 'hover:bg-white/10'
+                }`}
               >
                 {reaction.emoji}
               </Button>
             ))}
+          </div>
+          
+          {/* Подсказка */}
+          <div className="text-center mt-2 text-xs text-white/70">
+            {userReaction ? 'Нажмите еще раз чтобы убрать' : 'Выберите реакцию'}
           </div>
         </div>
       )}
@@ -91,16 +113,26 @@ const EmojiReactions = ({ onReact, currentReactions = {} }) => {
         <Button
           variant="ghost"
           size="lg"
-          className="w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 p-0 transition-all duration-200 hover:scale-110"
+          className={`w-12 h-12 rounded-full p-0 transition-all duration-200 hover:scale-110 ${
+            userReaction 
+              ? 'bg-white/20 text-white ring-2 ring-white/30' 
+              : 'bg-white/10 text-white hover:bg-white/20'
+          }`}
           onMouseEnter={() => setShowReactions(true)}
           onMouseLeave={() => setShowReactions(false)}
-          onClick={() => handleReaction(getTopReaction())}
+          onClick={() => {
+            const currentReaction = getCurrentReaction();
+            handleReaction(currentReaction);
+          }}
         >
-          <span className="text-2xl">{getTopReaction().emoji}</span>
+          <span className="text-2xl">{getCurrentReaction().emoji}</span>
         </Button>
         <span className="text-white text-xs mt-1 font-medium">
           {getTotalReactions() > 0 ? getTotalReactions() : '0'}
         </span>
+        {userReaction && (
+          <span className="text-white/70 text-xs">Вы: {getCurrentReaction().emoji}</span>
+        )}
       </div>
 
       <style jsx>{`
