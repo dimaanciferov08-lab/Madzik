@@ -165,6 +165,7 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
             <EmojiReactions 
               onReact={handleReaction}
               currentReactions={reactions}
+              userReaction={userReaction}
             />
 
             {/* Comment Button */}
