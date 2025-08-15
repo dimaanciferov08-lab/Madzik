@@ -2,12 +2,13 @@
 .App {
     background-color: #000000;
     color: white;
-    overflow-x: hidden;
+    overflow: hidden;
 }
 
-/* Smooth scroll behavior */
+/* Smooth scroll behavior disabled for snap scrolling */
 html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+    overflow: hidden;
 }
 
 /* Hide scrollbar but keep functionality */
@@ -16,9 +17,35 @@ html {
     background: transparent;
 }
 
+/* Snap scrolling for video feed */
+.snap-y {
+    scroll-snap-type: y mandatory;
+}
+
+.snap-start {
+    scroll-snap-align: start;
+}
+
+.snap-always {
+    scroll-snap-stop: always;
+}
+
 /* Ensure proper aspect ratios for videos */
 .video-container {
     aspect-ratio: 9/16;
+}
+
+/* Full viewport height containers */
+.video-feed-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+}
+
+.video-item {
+    height: 100vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
 }
 
 /* Line clamp utilities */
@@ -105,4 +132,10 @@ textarea:focus-visible {
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+}
+
+/* Override for non-home pages */
+.page-content {
+    height: 100vh;
+    overflow-y: auto;
 }
