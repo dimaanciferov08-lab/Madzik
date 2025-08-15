@@ -38,9 +38,9 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
   };
 
   return (
-    <div className="relative w-full h-screen bg-black snap-start snap-always">
+    <div className="relative w-full h-screen bg-black flex items-center justify-center">
       {/* Video Player */}
-      <VideoPlayer video={video} isVisible={isVisible} />
+      <VideoPlayer video={video} isVisible={isVisible} className="w-full h-full" />
 
       {/* User Info Overlay */}
       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
