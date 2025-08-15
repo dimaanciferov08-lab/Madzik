@@ -74,34 +74,40 @@ function App() {
       
       case 'search':
         return (
-          <SearchPage
-            onUserClick={handleUserClick}
-            onVideoClick={handleVideoClick}
-          />
+          <div className="page-content">
+            <SearchPage
+              onUserClick={handleUserClick}
+              onVideoClick={handleVideoClick}
+            />
+          </div>
         );
       
       case 'profile':
         if (selectedUser) {
           return (
-            <ProfilePage
-              user={selectedUser}
-              onBack={handleBackToHome}
-              isOwnProfile={selectedUser.id === currentUser.id}
-            />
+            <div className="page-content">
+              <ProfilePage
+                user={selectedUser}
+                onBack={handleBackToHome}
+                isOwnProfile={selectedUser.id === currentUser.id}
+              />
+            </div>
           );
         } else {
           return (
-            <ProfilePage
-              user={currentUser}
-              onBack={handleBackToHome}
-              isOwnProfile={true}
-            />
+            <div className="page-content">
+              <ProfilePage
+                user={currentUser}
+                onBack={handleBackToHome}
+                isOwnProfile={true}
+              />
+            </div>
           );
         }
       
       case 'notifications':
         return (
-          <div className="min-h-screen bg-black text-white pb-20 flex items-center justify-center">
+          <div className="page-content min-h-screen bg-black text-white pb-20 flex items-center justify-center">
             <div className="text-center">
               <div className="text-6xl mb-4">🔔</div>
               <h2 className="text-xl font-semibold mb-2">Уведомления</h2>
