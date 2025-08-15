@@ -14,6 +14,7 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
   const [isFollowed, setIsFollowed] = useState(video.isFollowed);
   const [isSaved, setIsSaved] = useState(false);
   const [reactions, setReactions] = useState(video.reactions || {});
+  const [userReaction, setUserReaction] = useState(null); // Отслеживаем реакцию пользователя
 
   const handleFollow = () => {
     setIsFollowed(!isFollowed);
@@ -35,11 +36,26 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
     }
   };
 
-  const handleReaction = (reaction) => {
-    setReactions(prev => ({
-      ...prev,
-      [reaction.name]: (prev[reaction.name] || 0) + 1
-    }));
+  const handleReaction = (reactionName) => {
+    setReactions(prev => {
+      const newReactions = { ...prev };
+      
+      // Убираем предыдущую реакцию пользователя
+      if (userReaction) {
+        newReactions[userReaction] = Math.max(0, (newReactions[userReaction] || 0) - 1);
+      }
+      
+      if (reactionName === null) {
+        // Пользователь убирает реакцию
+        setUserReaction(null);
+      } else {
+        // Добавляем новую реакцию
+        newReactions[reactionName] = (newReactions[reactionName] || 0) + 1;
+        setUserReaction(reactionName);
+      }
+      
+      return newReactions;
+    });
   };
 
   const handleStickerInteract = (sticker) => {
