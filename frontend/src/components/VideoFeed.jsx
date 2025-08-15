@@ -71,9 +71,13 @@ const VideoFeed = ({ onUserClick, onCommentClick }) => {
   };
 
   return (
-    <div className="relative">
+    <div className="relative h-screen overflow-y-scroll snap-y snap-mandatory">
       {videos.map((video, index) => (
-        <div key={video.id} data-video-index={index} className="snap-start">
+        <div 
+          key={video.id} 
+          data-video-index={index} 
+          className="h-screen w-full snap-start snap-always flex-shrink-0"
+        >
           <VideoCard
             video={video}
             isVisible={index === currentVideoIndex}
@@ -84,7 +88,7 @@ const VideoFeed = ({ onUserClick, onCommentClick }) => {
       ))}
       
       {isLoading && (
-        <div className="h-screen flex items-center justify-center bg-black">
+        <div className="h-screen flex items-center justify-center bg-black snap-start">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
         </div>
       )}
