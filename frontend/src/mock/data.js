@@ -63,7 +63,14 @@ export const mockVideos = [
     createdAt: "2024-01-15T10:30:00Z",
     tags: ["мотивация", "утро", "продуктивность"],
     isLiked: false,
-    isFollowed: false
+    isFollowed: false,
+    mood: "energetic",
+    reactions: {
+      love: 1240,
+      fire: 890,
+      perfect: 567,
+      wow: 234
+    }
   },
   {
     id: 2,
@@ -81,7 +88,14 @@ export const mockVideos = [
     createdAt: "2024-01-14T16:45:00Z",
     tags: ["танцы", "обучение", "тренд"],
     isLiked: true,
-    isFollowed: true
+    isFollowed: true,
+    mood: "energetic",
+    reactions: {
+      fire: 2100,
+      love: 1800,
+      perfect: 1200,
+      wow: 890
+    }
   },
   {
     id: 3,
@@ -99,7 +113,14 @@ export const mockVideos = [
     createdAt: "2024-01-13T20:15:00Z",
     tags: ["юмор", "доставка", "жизнь"],
     isLiked: false,
-    isFollowed: false
+    isFollowed: false,
+    mood: "funny",
+    reactions: {
+      laugh: 3200,
+      love: 1800,
+      perfect: 945,
+      fire: 678
+    }
   },
   {
     id: 4,
@@ -117,7 +138,14 @@ export const mockVideos = [
     createdAt: "2024-01-12T14:20:00Z",
     tags: ["рецепт", "паста", "быстро"],
     isLiked: true,
-    isFollowed: false
+    isFollowed: false,
+    mood: "chill",
+    reactions: {
+      love: 2100,
+      perfect: 1456,
+      fire: 890,
+      wow: 567
+    }
   },
   {
     id: 5,
@@ -135,7 +163,14 @@ export const mockVideos = [
     createdAt: "2024-01-11T12:00:00Z",
     tags: ["успех", "мотивация", "лайфхаки"],
     isLiked: false,
-    isFollowed: false
+    isFollowed: false,
+    mood: "mysterious",
+    reactions: {
+      thinking: 1200,
+      perfect: 890,
+      love: 567,
+      wow: 345
+    }
   }
 ];
 
