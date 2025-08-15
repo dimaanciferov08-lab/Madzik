@@ -1,21 +1,19 @@
 import React, { useState } from 'react';
-import { Heart, MessageCircle, Share, Bookmark, MoreHorizontal, UserPlus } from 'lucide-react';
+import { MessageCircle, Share, Bookmark, MoreHorizontal, UserPlus } from 'lucide-react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Badge } from './ui/badge';
 import VideoPlayer from './VideoPlayer';
+import EmojiReactions from './EmojiReactions';
+import ParticleBackground from './ParticleBackground';
+import MoodIndicator from './MoodIndicator';
+import InteractiveStickers from './InteractiveStickers';
 import { formatNumber } from '../mock/data';
 
 const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
-  const [isLiked, setIsLiked] = useState(video.isLiked);
   const [isFollowed, setIsFollowed] = useState(video.isFollowed);
   const [isSaved, setIsSaved] = useState(false);
-  const [likes, setLikes] = useState(video.likes);
-
-  const handleLike = () => {
-    setIsLiked(!isLiked);
-    setLikes(prev => isLiked ? prev - 1 : prev + 1);
-  };
+  const [reactions, setReactions] = useState(video.reactions || {});
 
   const handleFollow = () => {
     setIsFollowed(!isFollowed);
@@ -37,20 +35,41 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
     }
   };
 
+  const handleReaction = (reaction) => {
+    setReactions(prev => ({
+      ...prev,
+      [reaction.name]: (prev[reaction.name] || 0) + 1
+    }));
+  };
+
+  const handleStickerInteract = (sticker) => {
+    // Add some fun interaction feedback
+    console.log('Sticker interaction:', sticker);
+  };
+
   return (
-    <div className="relative w-full h-screen bg-black flex items-center justify-center">
+    <div className="relative w-full h-screen bg-black flex items-center justify-center overflow-hidden">
+      {/* Particle Background */}
+      <ParticleBackground 
+        mood={video.mood || 'energetic'} 
+        intensity={0.4}
+      />
+
       {/* Video Player */}
       <VideoPlayer video={video} isVisible={isVisible} className="w-full h-full" />
 
+      {/* Interactive Stickers Overlay */}
+      <InteractiveStickers onStickerInteract={handleStickerInteract} />
+
       {/* User Info Overlay */}
-      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+      <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 via-black/40 to-transparent">
         <div className="flex items-end justify-between">
           
           {/* Left Side - User Info and Description */}
           <div className="flex-1 pr-4">
             <div className="flex items-center gap-3 mb-3">
               <Avatar 
-                className="w-12 h-12 ring-2 ring-white/20 cursor-pointer" 
+                className="w-12 h-12 ring-2 ring-white/30 cursor-pointer transition-all duration-200 hover:ring-white/50 hover:scale-105" 
                 onClick={() => onUserClick(video.user)}
               >
                 <AvatarImage src={video.user.avatar} alt={video.user.displayName} />
@@ -62,13 +81,13 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
               <div className="flex-1">
                 <div className="flex items-center gap-2">
                   <h3 
-                    className="text-white font-semibold text-sm cursor-pointer hover:underline"
+                    className="text-white font-semibold text-sm cursor-pointer hover:underline transition-all duration-200"
                     onClick={() => onUserClick(video.user)}
                   >
                     @{video.user.username}
                   </h3>
                   {video.user.verified && (
-                    <Badge variant="secondary" className="bg-blue-500 hover:bg-blue-600 text-white text-xs px-1 py-0">
+                    <Badge variant="secondary" className="bg-blue-500 hover:bg-blue-600 text-white text-xs px-1 py-0 animate-pulse">
                       ✓
                     </Badge>
                   )}
@@ -80,7 +99,7 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
                 <Button
                   size="sm"
                   variant="secondary"
-                  className="bg-red-500 hover:bg-red-600 text-white text-xs px-3 py-1 h-8"
+                  className="bg-gradient-to-r from-pink-500 to-red-500 hover:from-pink-600 hover:to-red-600 text-white text-xs px-3 py-1 h-8 shadow-lg transition-all duration-200 hover:scale-105"
                   onClick={handleFollow}
                 >
                   <UserPlus className="w-3 h-3 mr-1" />
@@ -90,17 +109,20 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-white font-medium text-sm line-clamp-2">
+              {/* Mood Indicator */}
+              <MoodIndicator mood={video.mood} />
+
+              <h2 className="text-white font-medium text-sm line-clamp-2 drop-shadow-lg">
                 {video.title}
               </h2>
-              <p className="text-white/90 text-sm line-clamp-3">
+              <p className="text-white/90 text-sm line-clamp-3 drop-shadow-sm">
                 {video.description}
               </p>
               
               {/* Tags */}
               <div className="flex flex-wrap gap-1">
                 {video.tags.map((tag, index) => (
-                  <span key={index} className="text-blue-300 text-xs">
+                  <span key={index} className="text-cyan-300 text-xs hover:text-cyan-200 cursor-pointer transition-colors duration-200">
                     #{tag}
                   </span>
                 ))}
@@ -108,9 +130,14 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
 
               {/* Stats */}
               <div className="flex items-center gap-4 text-white/70 text-xs">
-                <span>{formatNumber(video.views)} просмотров</span>
-                <span>•</span>
-                <span>{new Date(video.createdAt).toLocaleDateString('ru-RU')}</span>
+                <span className="flex items-center gap-1">
+                  <span className="w-1 h-1 bg-white/50 rounded-full"></span>
+                  {formatNumber(video.views)} просмотров
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="w-1 h-1 bg-white/50 rounded-full"></span>
+                  {new Date(video.createdAt).toLocaleDateString('ru-RU')}
+                </span>
               </div>
             </div>
           </div>
@@ -118,31 +145,18 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
           {/* Right Side - Action Buttons */}
           <div className="flex flex-col items-center gap-4">
             
-            {/* Like Button */}
-            <div className="flex flex-col items-center">
-              <Button
-                variant="ghost"
-                size="lg"
-                className={`w-12 h-12 rounded-full p-0 transition-all duration-200 ${
-                  isLiked 
-                    ? 'bg-red-500/20 text-red-500 hover:bg-red-500/30' 
-                    : 'bg-white/10 text-white hover:bg-white/20'
-                }`}
-                onClick={handleLike}
-              >
-                <Heart className={`w-6 h-6 ${isLiked ? 'fill-current' : ''}`} />
-              </Button>
-              <span className="text-white text-xs mt-1 font-medium">
-                {formatNumber(likes)}
-              </span>
-            </div>
+            {/* Emoji Reactions */}
+            <EmojiReactions 
+              onReact={handleReaction}
+              currentReactions={reactions}
+            />
 
             {/* Comment Button */}
             <div className="flex flex-col items-center">
               <Button
                 variant="ghost"
                 size="lg"
-                className="w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 p-0"
+                className="w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 p-0 transition-all duration-200 hover:scale-110 backdrop-blur-sm"
                 onClick={() => onCommentClick(video)}
               >
                 <MessageCircle className="w-6 h-6" />
@@ -157,14 +171,14 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
               <Button
                 variant="ghost"
                 size="lg"
-                className={`w-12 h-12 rounded-full p-0 transition-all duration-200 ${
+                className={`w-12 h-12 rounded-full p-0 transition-all duration-200 hover:scale-110 backdrop-blur-sm ${
                   isSaved 
                     ? 'bg-yellow-500/20 text-yellow-500 hover:bg-yellow-500/30' 
                     : 'bg-white/10 text-white hover:bg-white/20'
                 }`}
                 onClick={handleSave}
               >
-                <Bookmark className={`w-6 h-6 ${isSaved ? 'fill-current' : ''}`} />
+                <Bookmark className={`w-6 h-6 transition-all duration-200 ${isSaved ? 'fill-current scale-110' : ''}`} />
               </Button>
               <span className="text-white text-xs mt-1 font-medium">
                 Сохранить
@@ -176,7 +190,7 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
               <Button
                 variant="ghost"
                 size="lg"
-                className="w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 p-0"
+                className="w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 p-0 transition-all duration-200 hover:scale-110 backdrop-blur-sm"
                 onClick={handleShare}
               >
                 <Share className="w-6 h-6" />
@@ -190,7 +204,7 @@ const VideoCard = ({ video, isVisible, onUserClick, onCommentClick }) => {
             <Button
               variant="ghost"
               size="lg"
-              className="w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 p-0"
+              className="w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 p-0 transition-all duration-200 hover:scale-110 backdrop-blur-sm"
             >
               <MoreHorizontal className="w-6 h-6" />
             </Button>
