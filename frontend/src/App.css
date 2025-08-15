@@ -1,8 +1,24 @@
-/* TikTok Clone Styles */
+/* TikTok Clone Creative Styles */
 .App {
     background-color: #000000;
     color: white;
     overflow: hidden;
+    position: relative;
+}
+
+/* Global background effects */
+.App::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, rgba(255, 0, 80, 0.05) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 20%, rgba(138, 43, 226, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(0, 191, 255, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
 }
 
 /* Smooth scroll behavior disabled for snap scrolling */
@@ -17,9 +33,11 @@ html {
     background: transparent;
 }
 
-/* Snap scrolling for video feed */
+/* Enhanced snap scrolling */
 .snap-y {
     scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .snap-start {
@@ -30,30 +48,28 @@ html {
     scroll-snap-stop: always;
 }
 
-/* Ensure proper aspect ratios for videos */
-.video-container {
-    aspect-ratio: 9/16;
-}
-
-/* Full viewport height containers */
+/* Creative video containers */
 .video-feed-container {
     height: 100vh;
     overflow-y: scroll;
     scroll-snap-type: y mandatory;
+    position: relative;
 }
 
 .video-item {
     height: 100vh;
     scroll-snap-align: start;
     scroll-snap-stop: always;
+    position: relative;
 }
 
-/* Line clamp utilities */
+/* Enhanced line clamp utilities */
 .line-clamp-1 {
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .line-clamp-2 {
@@ -61,6 +77,7 @@ html {
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .line-clamp-3 {
@@ -68,12 +85,14 @@ html {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* Animation improvements */
+/* Creative animations */
 .animate-in {
-    animation-duration: 0.2s;
+    animation-duration: 0.3s;
     animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .fade-in-0 {
@@ -82,6 +101,14 @@ html {
 
 .zoom-in-95 {
     animation-name: zoomIn;
+}
+
+.slide-up {
+    animation-name: slideUp;
+}
+
+.bounce-in {
+    animation-name: bounceIn;
 }
 
 @keyframes fadeIn {
@@ -95,22 +122,77 @@ html {
 
 @keyframes zoomIn {
     from {
+        opacity: 0;
         transform: scale(0.95);
     }
     to {
+        opacity: 1;
         transform: scale(1);
     }
 }
 
-/* Better focus styles */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Floating animation for particles */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Glow effects */
+.glow-pink {
+    box-shadow: 0 0 20px rgba(255, 0, 80, 0.3);
+}
+
+.glow-purple {
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+}
+
+.glow-blue {
+    box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+}
+
+/* Enhanced focus styles */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
     outline: 2px solid #ff0050;
     outline-offset: 2px;
+    box-shadow: 0 0 10px rgba(255, 0, 80, 0.3);
 }
 
-/* Custom gradient backgrounds */
+/* Creative gradient backgrounds */
 .gradient-pink-red {
     background: linear-gradient(135deg, #ff0050 0%, #ff4081 100%);
 }
@@ -119,10 +201,51 @@ textarea:focus-visible {
     background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
 }
 
+.gradient-blue-purple {
+    background: linear-gradient(135deg, #0099ff 0%, #8b5cf6 100%);
+}
+
+.gradient-aurora {
+    background: linear-gradient(45deg, #ff0050, #ff4081, #8b5cf6, #0099ff);
+    background-size: 400% 400%;
+    animation: gradientShift 6s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Glassmorphism effects */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 /* Mobile optimization */
 @media (max-width: 768px) {
     .App {
         font-size: 14px;
+    }
+    
+    /* Enhanced mobile touch targets */
+    button {
+        min-height: 44px;
+        min-width: 44px;
     }
 }
 
@@ -138,4 +261,55 @@ textarea:focus-visible {
 .page-content {
     height: 100vh;
     overflow-y: auto;
+    background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,1) 100%);
+}
+
+/* Custom scrollbar for non-video pages */
+.page-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.page-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.page-content::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ff0050, #8b5cf6);
+    border-radius: 2px;
+}
+
+/* Particle canvas blend mode */
+canvas {
+    mix-blend-mode: screen;
+}
+
+/* Enhanced button hover effects */
+.btn-creative {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-creative::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-creative:hover::before {
+    left: 100%;
+}
+
+/* Text shadow for better readability */
+.text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.text-shadow-strong {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 }
