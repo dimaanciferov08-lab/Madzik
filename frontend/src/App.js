@@ -20,15 +20,15 @@ function App() {
   // Handle scroll behavior for video feed
   useEffect(() => {
     if (activeTab === 'home') {
-      document.body.style.overflowY = 'auto';
-      document.documentElement.style.scrollSnapType = 'y mandatory';
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.scrollSnapType = 'none';
     } else {
-      document.body.style.overflowY = 'auto';
+      document.body.style.overflow = 'auto';
       document.documentElement.style.scrollSnapType = 'none';
     }
 
     return () => {
-      document.body.style.overflowY = 'auto';
+      document.body.style.overflow = 'auto';
       document.documentElement.style.scrollSnapType = 'none';
     };
   }, [activeTab]);
