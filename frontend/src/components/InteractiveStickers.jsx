@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Button } from './ui/button';
-import { Sparkles, Star, Zap, Crown, Fire } from 'lucide-react';
+import { Sparkles, Star, Zap, Crown, Flame } from 'lucide-react';
 
 const InteractiveStickers = ({ onStickerInteract }) => {
   const [activeStickers, setActiveStickers] = useState([]);
@@ -14,8 +14,8 @@ const InteractiveStickers = ({ onStickerInteract }) => {
       effect: 'bounce' 
     },
     { 
-      id: 'fire', 
-      icon: Fire, 
+      id: 'flame', 
+      icon: Flame, 
       label: 'Огонь', 
       color: 'text-red-500', 
       effect: 'pulse' 
