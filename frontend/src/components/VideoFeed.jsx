@@ -26,14 +26,17 @@ const VideoFeed = ({ onUserClick, onCommentClick }) => {
   }, [videos.length, isLoading]);
 
   useEffect(() => {
+    const videoFeedContainer = document.querySelector('.video-feed-container');
+    if (!videoFeedContainer) return;
+
     const handleScroll = () => {
-      const videoElements = document.querySelectorAll('[data-video-index]');
-      const windowHeight = window.innerHeight;
+      const containerRect = videoFeedContainer.getBoundingClientRect();
+      const videoElements = videoFeedContainer.querySelectorAll('[data-video-index]');
       let newCurrentIndex = 0;
 
       videoElements.forEach((element, index) => {
         const rect = element.getBoundingClientRect();
-        const isVisible = rect.top < windowHeight / 2 && rect.bottom > windowHeight / 2;
+        const isVisible = rect.top >= containerRect.top && rect.top < containerRect.top + containerRect.height / 2;
         
         if (isVisible) {
           newCurrentIndex = index;
@@ -49,12 +52,12 @@ const VideoFeed = ({ onUserClick, onCommentClick }) => {
     };
 
     const throttledScroll = throttle(handleScroll, 100);
-    window.addEventListener('scroll', throttledScroll, { passive: true });
+    videoFeedContainer.addEventListener('scroll', throttledScroll, { passive: true });
     
     // Initial call to set current video
     handleScroll();
 
-    return () => window.removeEventListener('scroll', throttledScroll);
+    return () => videoFeedContainer.removeEventListener('scroll', throttledScroll);
   }, [videos.length, loadMoreVideos]);
 
   const throttle = (func, limit) => {
